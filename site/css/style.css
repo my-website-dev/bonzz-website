@@ -25,7 +25,6 @@ a{color:inherit}
 header{display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:auto;padding:12px 16px}
 .merek{font-size:1.8rem;color:#fff;text-shadow:3px 3px 0 var(--tinta);text-decoration:none}
 header nav{display:flex;gap:8px}
-header nav a{display:grid;place-items:center;width:42px;height:42px;background:#fff;border:var(--garis);border-radius:12px;box-shadow:3px 3px 0 var(--tinta)}
 
 .hero{min-height:calc(100svh - 70px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;padding:calc(min(64vw,466px,44vh)) 16px 30px}
 .hero h1{font-size:clamp(2.5rem,9vw,4.6rem);color:#fff;-webkit-text-stroke:8px var(--tinta);paint-order:stroke fill;text-shadow:5px 6px 0 var(--tinta);animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
@@ -47,29 +46,43 @@ section{margin:0 0 56px}
 .tilt{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;position:relative;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .18s ease-out;touch-action:pan-y}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),#2fd0ff33,transparent 55%)}
 
-.kartu-app{text-align:center}
-.kartu-app .logo{width:min(70%,260px);margin:0 auto 6px;transform:translateZ(45px);animation:apung 3.2s ease-in-out infinite}
-@keyframes apung{50%{translate:0 -12px;rotate:2deg}}
-.kartu-app h2{font-size:3.2rem}
-.status{display:inline-flex;align-items:center;gap:8px;background:var(--merah);color:#fff;border:var(--garis);border-radius:99px;padding:4px 14px;font-weight:900;margin:6px 0 14px}
-.mundur{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
-.mundur div{background:var(--tinta);color:#fff;border-radius:14px;padding:10px 2px;border:3px solid var(--langit);box-shadow:4px 4px 0 var(--biru)}
-.mundur b{display:block;font:400 clamp(2rem,10vw,3.6rem)/1 Bangers,Impact,sans-serif;color:var(--kuning)}
-.mundur span{font-size:.8rem;font-weight:700}
-.kunci{display:flex;align-items:center;justify-content:center;gap:10px;border:3px dashed var(--tinta);border-radius:16px;padding:14px;font-weight:700;background:repeating-linear-gradient(-45deg,#e8efff 0 12px,#fff 12px 24px)}
-#unduh .tombol{font-size:2rem;padding:18px 30px;width:100%;animation:panggil 1.4s ease-in-out infinite}
-@keyframes panggil{50%{scale:1.04}}
-.rincian{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:16px;font-weight:700}
+.kartu-app{padding:12px;text-align:center;border-color:var(--kuning);border-width:5px}
+.atas{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) auto;gap:8px;align-items:stretch}
+.gambar,.waktu{border:var(--garis);border-radius:14px;padding:6px;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0}
+.gambar{background:#e4f8ff}
+.gambar img{width:100%;max-width:220px;animation:apung 3.2s ease-in-out infinite}
+.gambar figcaption{font-size:1.5rem}
+@keyframes apung{50%{translate:0 -7px;rotate:2deg}}
+.waktu{background:var(--biru);color:#fff}
+.status{display:inline-flex;align-items:center;gap:4px;background:var(--merah);border:2px solid var(--tinta);border-radius:99px;padding:1px 9px;font-weight:900;font-size:.72rem;white-space:nowrap}
+#mundur{width:100%}
+.mundur{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:6px 0}
+.mundur div{background:var(--tinta);border-radius:10px;padding:5px 2px 2px}
+.mundur b{display:block;font:400 clamp(1.7rem,8vw,3.4rem)/1 Bangers,Impact,sans-serif;color:var(--kuning)}
+.mundur span{font-size:.68rem;font-weight:700}
+.tanggal{font-size:.68rem;font-weight:700;line-height:1.35;margin-top:3px}
+.tombol.menu{flex-direction:column;padding:8px 5px;font-size:1rem;background:#fff;box-shadow:3px 3px 0 var(--tinta)}
+.menu span{writing-mode:vertical-rl}
+.menu .ikon{width:24px;height:24px}
+.bawah{margin-top:10px}
+.kunci{display:flex;align-items:center;justify-content:center;gap:10px;border:3px dashed var(--tinta);border-radius:14px;padding:12px;font-weight:700;font-size:.9rem;background:repeating-linear-gradient(-45deg,#e8efff 0 12px,#fff 12px 24px)}
+#unduh .tombol{font-size:1.8rem;padding:14px;width:100%;animation:panggil 1.4s ease-in-out infinite}
+@keyframes panggil{50%{scale:1.03}}
+.rincian{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0;font-weight:700}
 .rincian span{display:flex;align-items:center;gap:7px}
+#fitur{margin-top:34px}
+header nav button{display:grid;place-items:center;width:42px;height:42px;background:#fff;color:var(--tinta);border:var(--garis);border-radius:12px;box-shadow:3px 3px 0 var(--tinta);cursor:pointer}
+dialog{margin:auto;width:min(92vw,520px);max-height:82svh;border:var(--garis);border-radius:10px 24px;box-shadow:7px 8px 0 var(--tinta);color:var(--tinta);overflow:auto}
+dialog[open]{animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+dialog::backdrop{background:#0b1256b0}
+.kepala{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:var(--kuning);border-bottom:var(--garis);padding:10px 16px}
+.kepala h2{font-size:2rem}
+#tutup{display:grid;place-items:center;width:40px;height:40px;border:var(--garis);border-radius:50%;background:#fff;color:var(--tinta);cursor:pointer}
+.isi{padding:16px}
 .kosong{text-align:center;font-weight:700}
 .kosong .ikon{width:54px;height:54px;color:var(--biru);margin:0 auto 10px;animation:apung 3s ease-in-out infinite}
 .kosong h3{font-size:2rem}
 
-.galeri{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px}
-.galeri figure{flex:0 0 min(86%,520px);scroll-snap-align:center;background:#fff;border:var(--garis);border-radius:14px;overflow:hidden;box-shadow:6px 6px 0 var(--tinta)}
-.galeri img{width:100%;border-bottom:var(--garis)}
-.galeri figcaption{padding:8px 14px;font-weight:700}
-video{width:100%;border:var(--garis);border-radius:14px;box-shadow:8px 9px 0 var(--tinta);background:var(--tinta)}
 
 .fitur{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .fitur article{background:#fff;border:var(--garis);border-radius:16px;box-shadow:6px 7px 0 var(--tinta);padding:18px}
@@ -93,7 +106,5 @@ footer .judul{font-size:2rem}
 footer small{display:block;opacity:.75;margin-top:8px}
 .konfeti{position:fixed;left:50%;top:60%;width:11px;height:16px;border:2px solid var(--tinta);pointer-events:none;z-index:9}
 
-html.js .muncul{opacity:0;translate:0 50px;rotate:-2deg;transition:opacity .5s,translate .6s cubic-bezier(.2,1.5,.4,1),rotate .6s}
-html.js .muncul.tampil{opacity:1;translate:0 0;rotate:0deg}
 @media (max-width:420px){.pilih .tombol{font-size:1.15rem}.panel{padding:18px 14px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}html.js .muncul{opacity:1;translate:none;rotate:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}

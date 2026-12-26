@@ -72,13 +72,14 @@
     $("#mundur").hidden = terbuka;
     $("#terkunci").hidden = terbuka;
     $("#unduh").hidden = !terbuka;
-    $("#statusTeks").textContent = terbuka ? "Sudah rilis, silakan download" : "Segera rilis";
+    $("#statusTeks").textContent = terbuka ? "Sudah rilis" : "Segera rilis";
     if (terbuka) { // link APK baru dipasang setelah waktunya
       const a = $("#tombolUnduh"); a.href = app.apk; a.setAttribute("download", app.namaUnduhan);
     }
     if (baru === "pindah") {
       $("#slotRilis").appendChild($("#kartuApp"));
       $("#kosongRilis").hidden = true;
+      $("#fitur").hidden = false;
       $("#kosongDatang").hidden = false;
       pilih($("#tab-rilis"));
     }
@@ -103,11 +104,11 @@
   timer = setInterval(tick, 250);
   document.addEventListener("visibilitychange", () => !document.hidden && tick());
 
-  // Animasi muncul saat digulir
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("tampil"); io.unobserve(e.target); }
-  }), { threshold: .12 });
-  $$(".muncul").forEach(e => io.observe(e));
+  // Menu penjelasan
+  const info = $("#info");
+  $$("[data-buka]").forEach(b => b.addEventListener("click", () => info.showModal()));
+  $("#tutup").addEventListener("click", () => info.close());
+  info.addEventListener("click", e => e.target === info && info.close());
 
   if (tenang) return;
 
